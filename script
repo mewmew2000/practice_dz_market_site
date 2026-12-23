@@ -1,0 +1,88 @@
+document.addEventListener('DOMContentLoaded', function() {
+
+    const loginLink = document.getElementById('login-link');
+    if (loginLink) {
+        loginLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (window.location.pathname.includes('index.html') || window.location.pathname === '/') {
+                const authSection = document.getElementById('auth');
+                if (authSection) authSection.scrollIntoView({ behavior: 'smooth' });
+
+                const loginTab = document.querySelector('.tab-btn[data-tab="login"]');
+                if (loginTab) loginTab.click();
+            } else {
+                window.location.href = 'index.html#auth';
+            }
+        });
+    }
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+
+    tabs.forEach(function(tab) {
+        tab.addEventListener('click', function(e) {
+            e.preventDefault();
+            tabs.forEach(function(t) { t.classList.remove('active'); });
+            if(loginForm) loginForm.classList.remove('active');
+            if(registerForm) registerForm.classList.remove('active');
+            
+            this.classList.add('active');
+            if (this.dataset.tab === 'login' && loginForm) {
+                loginForm.classList.add('active');
+            } else if (this.dataset.tab === 'register' && registerForm) {
+                registerForm.classList.add('active');
+            }
+        });
+    });
+
+    const regButton = document.querySelector('#register-form button[type="submit"]');
+    if (regButton) {
+        regButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            const inputs = registerForm.querySelectorAll('input');
+            let allFilled = true;
+            inputs.forEach(function(input) {
+                if (!input.value.trim()) allFilled = false;
+            });
+
+            if (!allFilled) {
+                alert("Заполните все поля!");
+                return;
+            }
+
+            if (inputs[2].value !== inputs[3].value) {
+                alert("Пароли не совпадают!");
+                return;
+            }
+
+            alert("Регистрация успешна! Добро пожаловать.");
+            window.location.href = 'user-dashboard.html';
+        });
+    }
+
+    const loginButton = document.querySelector('#login-form button[type="submit"]');
+    if (loginButton) {
+        loginButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            const email = loginForm.querySelector('input[type="email"]').value;
+            
+            if (!email) {
+                alert("Введите Email!");
+                return;
+            }
+
+            if (email.toLowerCase().includes('admin')) {
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                window.location.href = 'user-dashboard.html';
+            }
+        });
+    }
+
+    const logoutBtn = document.getElementById('logout');
+    if (logoutBtn) logoutBtn.onclick = function() { window.location.href = 'index.html'; };
+    
+    const adminLogoutBtn = document.getElementById('admin-logout');
+    if (adminLogoutBtn) adminLogoutBtn.onclick = function() { window.location.href = 'index.html'; };
+});
